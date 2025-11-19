@@ -1,0 +1,137 @@
+# Lista de estudiantes
+estudiantes = []
+
+def crear_estudiante():
+    nombre = input("Nombre del estudiante: ")
+    estudiantes.append(nombre)
+    print("Estudiante agregado.")
+
+def leer_estudiantes():
+    if not estudiantes:
+        print("No hay estudiantes registrados.")
+    else:
+        print(estudiantes)
+
+def actualizar_estudiante():
+    indice = int(input("Número de estudiante a actualizar: "))
+    if 0 <= indice < len(estudiantes):
+        nuevo = input("Nuevo nombre: ")
+        estudiantes[indice] = nuevo
+        print("Estudiante actualizado.")
+    else:
+        print("Índice inválido.")
+
+def eliminar_estudiante():
+    indice = int(input("Número de estudiante a eliminar: "))
+    if 0 <= indice < len(estudiantes):
+        eliminado = estudiantes.pop(indice)
+        print(f"Estudiante '{eliminado}' eliminado.")
+    else:
+        print("Índice inválido.")
+
+--------------------------------------------
+
+# Lista de contactos (cada contacto será un diccionario)
+contactos = []
+
+def crear_contacto():
+    nombre = input("Nombre: ")
+    telefono = input("Teléfono: ")
+    contactos.append({"nombre": nombre, "telefono": telefono})
+    print("Contacto agregado.")
+
+def leer_contactos():
+    if not contactos:
+        print("No hay contactos.")
+    else:
+        for i, c in enumerate(contactos):
+            print(f"{i}: {c['nombre']} - {c['telefono']}")
+
+def actualizar_contacto():
+    indice = int(input("Número de contacto a actualizar: "))
+    if 0 <= indice < len(contactos):
+        nuevo_tel = input("Nuevo teléfono: ")
+        contactos[indice]["telefono"] = nuevo_tel
+        print("Teléfono actualizado.")
+    else:
+        print("Índice inválido.")
+
+def eliminar_contacto():
+    indice = int(input("Número de contacto a eliminar: "))
+
+______________________
+
+inventario = {}
+
+def agregar_producto():
+    producto = input("Nombre del producto: ")
+    cantidad = int(input("Cantidad: "))
+    inventario[producto] = cantidad
+    print("Producto agregado.")
+
+def ver_inventario():
+    if not inventario:
+        print("Inventario vacío.")
+    else:
+        print(inventario)
+
+def actualizar_producto():
+    producto = input("Producto a actualizar: ")
+    if producto in inventario:
+        nueva_cantidad = int(input("Nueva cantidad: "))
+        inventario[producto] = nueva_cantidad
+        print("Cantidad actualizada.")
+    else:
+        print("Producto no encontrado.")
+
+def eliminar_producto():
+    producto = input("Producto a eliminar: ")
+    if producto in inventario:
+        inventario.pop(producto)
+        print("Producto eliminado.")
+    else:
+        print("Producto no encontrado.")
+
+-------------------------------------------------
+
+estudiantes = []
+
+while True:
+    print("\n--- MENÚ ESTUDIANTES ---")
+    print("1. Agregar estudiante")
+    print("2. Ver estudiantes")
+    print("3. Actualizar estudiante")
+    print("4. Eliminar estudiante")
+    print("5. Salir")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        nombre = input("Nombre del estudiante: ")
+        estudiantes.append(nombre)
+        print("Estudiante agregado.")
+    elif opcion == "2":
+        print(estudiantes if estudiantes else "No hay estudiantes.")
+    elif opcion == "3":
+        indice = int(input("Número de estudiante a actualizar: "))
+        if 0 <= indice < len(estudiantes):
+            nuevo = input("Nuevo nombre: ")
+            estudiantes[indice] = nuevo
+            print("Estudiante actualizado.")
+        else:
+            print("Índice inválido.")
+    elif opcion == "4":
+        indice = int(input("Número de estudiante a eliminar: "))
+        if 0 <= indice < len(estudiantes):
+            eliminado = estudiantes.pop(indice)
+            print(f"Estudiante '{eliminado}' eliminado.")
+        else:
+            print("Índice inválido.")
+    elif opcion == "5":
+        print("Saliendo...")
+        break
+    else:
+        print("Opción inválida.")
+--------------------------
+
+
